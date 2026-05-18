@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import {
   Form,
   FormControl,
@@ -40,6 +42,16 @@ export default function ContactForm() {
   const { firstName, email, message } = values;
 
   const result = await send({ firstName, email, message });
+  toast.success("Message sent successfully!", {
+      position: "bottom-right",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      theme: "dark", // Looks great with dark themes like bg-[#0d1224]
+    });
+    form.reset();
 
   if (result.error) {
     console.error("Error sending email:", result.error);
@@ -74,7 +86,7 @@ export default function ContactForm() {
                     <FormLabel className="text-amber-50">Name</FormLabel>
                     <FormControl>
                       <Input
-                        className="!placeholder-gray-400 text-black bg-[#1F1775]"
+                        className="!placeholder-gray-400 text-white bg-[#1F1775]"
                         placeholder="Enter your full name"
                         {...field}
                       />
@@ -93,7 +105,7 @@ export default function ContactForm() {
                     <FormControl>
                       <Input
                         type="email"
-                        className="!placeholder-gray-400 text-black bg-[#1F1775]"
+                        className="!placeholder-gray-400 text-white bg-[#1F1775]"
                         placeholder="Enter your email address"
                         {...field}
                       />
@@ -111,7 +123,7 @@ export default function ContactForm() {
                     <FormLabel className="text-amber-50">Message</FormLabel>
                     <FormControl>
                       <Textarea
-                        className="min-h-[120px] !placeholder-gray-400 text-black bg-[#1F1775]"
+                        className="min-h-[120px] !placeholder-gray-400 text-white bg-[#1F1775]"
                         placeholder="Enter your message here..."
                         {...field}
                       />
@@ -131,6 +143,7 @@ export default function ContactForm() {
               </div>
             </form>
           </Form>
+          <ToastContainer />
         </CardContent>
       </Card>
     </div>

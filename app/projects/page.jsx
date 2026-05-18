@@ -4,47 +4,40 @@ import React, { useState, useEffect } from "react";
 // import { FaLink } from "react-icons/fa";
 import { VscPreview } from "react-icons/vsc";
 import { FaGithub } from "react-icons/fa";
+import Link from "next/link";
 
 const cards = [
   {
     id: 1,
-    title: "Github User Search",
-    img: "/github.jpg",
+    title: "MERN Authentication System",
+    img: "/login.png",
+    githubLink: "https://github.com/tayyabaakh/Mern_Authentication_System", // Update with your actual repo name
     description:
-      "A responsive web app built with Next.js and Tailwind CSS that allows users to search for GitHub profiles by username. It fetches real-time data using the GitHub API and displays user details like avatar, bio, repositories, followers, and more in a clean, modern UI",
+      "A secure, full-stack authentication system built using the MERN stack (MongoDB, Express.js, React, Node.js). It features robust user registration, login, and session management, OAuth2.0 and implementing JWT (JSON Web Tokens) for secure endpoint authorization, password hashing with bcrypt, and responsive form validation for a seamless user experience.",
   },
   {
     id: 2,
-    title: "E-commerce",
-    img: "/commerce.png",
+    title: "MERN Real-Time Chat App",
+    img: "/chatapp.png",
+    githubLink: "https://github.com/tayyabaakh/Chat_App",
     description:
-      "A responsive eCommerce website using React JS and Material UI, offering dynamic product rendering and user-friendly navigation. Integrated Redux Toolkit for robust state management of cart and product data.",
+      "A full-stack, real-time chat application utilizing the MERN stack and Socket.io for instant delivery. Features a modern passwordless OTP email authentication flow, live active status, cloud-based profile management via Cloudinary, and state management handled via Zustand, all wrapped in a highly responsive UI with Framer Motion animations.",
   },
   {
     id: 3,
-    title: "Quiz App",
-    img: "/quizapp.jpg",
+    title: "Digital-Herbarium",
+    img: "/herbarium.jpg",
+    githubLink: "https://github.com/tayyabaakh/FYP26_Digital-Herbarium",
     description:
-      "A dynamic Quiz App using React.js, Tailwind CSS, and React Router DOM.Integrated real-time quiz questions via Axios from an external API with responsive design and smooth navigation.",
+    "A full-stack digital preservation system built with the MERN stack to manage over 1,900+ botanical records for Karachi University. Features advanced grid-based filtering, comprehensive biological taxonomy tracking, optimized database indexing for minimal query latency, and a modern, responsive discovery portal crafted with Tailwind CSS."
   },
   {
     id: 4,
-    title: "Olx Clone",
-    img: "/olx.jpg",
-    description: "Developed an OLX clone using React JS and Tailwind CSS, implementing dynamic rendering with React Router. Fetched and displayed listings via Axios from a public API, ensuring responsive and intuitive UI.",
-  },
-  // {
-  //   id: 5,
-  //   title: "Card 5",
-  //   img: "https://via.placeholder.com/300x400",
-  //   description: "",
-  // },
-  // {
-  //   id: 6,
-  //   title: "Card 6",
-  //   img: "https://via.placeholder.com/300x400",
-  //   description: "",
-  // },
+    title: "Cooperate Landing Page",
+    img: "/landing.png",
+    githubLink: "https://github.com/tayyabaakh/Company_Website",
+    description:
+"A pixel-perfect corporate web application built using React.js and Material-UI's structural layout tools. It showcases advanced theme configuration, responsive navigation systems, dynamic data-driven feature grids, and accessible form structures, delivering a sophisticated interface built for enterprise-level web presences."  },
 ];
 
 const Projects = () => {
@@ -73,9 +66,10 @@ const Projects = () => {
   return (
     <div
       id="projects"
-      style={{ 
-          background: "linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(3, 7, 18, 1) 100%)"}}
-    
+      style={{
+        background:
+          "linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(3, 7, 18, 1) 100%)",
+      }}
       className="relative w-full min-h-screen pb-20"
     >
       <div className="flex items-center justify-center  relative ">
@@ -89,12 +83,11 @@ const Projects = () => {
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mt-10 place-items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mt-10 place-items-center ">
         {visibleCards.map((card) => (
           <div
             key={card.id}
-            
-            className="w-64 h-110 rounded-xl overflow-hidden shadow-lg border border-violet-400 relative group"
+            className="w-80 h-110 rounded-xl overflow-hidden shadow-lg border border-violet-400 relative group pb-5"
           >
             {/* Image */}
             <div className="h-[60%]">
@@ -123,11 +116,16 @@ const Projects = () => {
               <h3 className="text-xl font-bold mb-5 ">{card.title}</h3>
               <div className="flex items-center justify-center gap-3 ">
                 <div className="bg-white text-pink-700 p-3 rounded-full inline-block">
-                  <FaGithub size={20} />
-                </div>
-
-                <div className="bg-white text-pink-600 p-3 rounded-full inline-block">
-                  <VscPreview size={20} />
+                  {/* <FaGithub size={20} /> */}
+                  {/* GitHub Link Wrapper */}
+                  <Link
+                    href={card.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className=" text-pink-700  hover:text-black transition-colors duration-200 "
+                  >
+                    <FaGithub size={23} />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -145,9 +143,7 @@ const Projects = () => {
             {showAll ? "Show Less" : "See More"}
           </button>
         </div>
-        
       )}
-      
     </div>
   );
 };

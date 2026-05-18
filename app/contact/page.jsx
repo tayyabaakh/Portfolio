@@ -46,7 +46,7 @@ const Contact = () => {
                 size={36}
               />
               <span className='text-amber-50'>
-                {'+92334-3422416'}
+                {'+923711175360'}
               </span>
             </p>
             <p className="text-sm md:text-xl flex items-center gap-3">
@@ -79,12 +79,7 @@ const Contact = () => {
               />
             </Link>
   
-            <Link target="_blank" href={'https://www.facebook.com/tayyaba.akhter.12'}>
-              <FaFacebook
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                size={48}
-              />
-            </Link>
+          
             </div>
 
           </div>

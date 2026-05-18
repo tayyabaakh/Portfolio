@@ -62,15 +62,11 @@ const Home = () => {
           {/* Buttons */}
        <div className="flex flex-wrap gap-4 mt-4 justify-center md:justify-start">
   {/* Contact Me Button */}
-  <Link
-    href="https://github.com/tayyabaakh"
-    className="bg-gradient-to-r from-violet-600 to-pink-500 p-[1.5px] rounded-full hover:from-pink-500 hover:to-violet-600 transition-all duration-300"
-  >
+
     <Link href={'#contact'} className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-3 md:px-5 md:py-2 text-xs sm:text-sm md:text-base font-semibold text-white bg-[#0d1224] rounded-full border-none transition-all duration-300 hover:gap-3">
       <span>Contact Me</span>
       <IoMdContact />
     </Link>
-  </Link>
 
   {/* Download Resume Button */}
   <Link

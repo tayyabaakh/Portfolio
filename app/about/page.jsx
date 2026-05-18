@@ -18,19 +18,15 @@ const About = () => {
         <div className="md:w-1/2 md:ml- sm:p-10 p-9 ">
         
           <h1 className="text-pink-500 font-bold text-4xl pb-6 sm:text-center lg:text-left">Who I am?</h1>
-          <p className="text-amber-50 leading-7 sm:text-center  lg:text-left">
-            Hi, I'm <b className="text-[#16f2b3]">Tayyaba Akhter</b>, a passionate Computer Science undergraduate
-            with a strong enthusiasm for programming and self-driven learning.
-            I thrive on exploring new technologies and building creative digital
-            solutions. My primary expertise lies in <b>JavaScript</b>, and I actively work
-            with modern technologies like <b>React.js</b>, <b>Next.js</b>, <b>Firebase</b>, and
-            <b> React Native</b> for both web and mobile app development.
-            Beyond coding, I have a growing interest in project management and
-            am currently exploring how to combine technical skills with effective team
-            leadership and planning. I'm currently open to freelancing
-            opportunities and job roles that align with my skill set and passion
-            for innovation.
-          </p>
+       <p className="text-amber-50 leading-7 sm:text-center lg:text-left">
+  Hi, I'm <span className="text-[#16f2b3] font-bold">Tayyaba Akhter</span>, a dedicated 
+  <span className="font-semibold text-white"> MERN Stack Software Engineer</span> with a passion for 
+  solving complex architectural and algorithmic challenges. As a Computer Science undergraduate, I thrive on 
+  turning intricate logic problems into seamless, high-performance digital solutions. 
+  My core expertise centers around the <span className="font-semibold text-white">JavaScript ecosystem</span>, 
+  where I actively architect scalable web and mobile applications using <span className="font-semibold text-white">React.js, Next.js, Node.js, Express, MongoDB,</span> and <span className="font-semibold text-white">React Native</span>. 
+  Beyond writing optimized code, I am highly interested in software engineering workflows and team dynamics, constantly bridging technical execution with strategic planning. I am currently open to freelancing opportunities and engineering roles where I can leverage my problem-solving mindset to drive product innovation.
+</p>
         </div>
 
         {/* Image Section */}
